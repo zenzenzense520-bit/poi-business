@@ -34,7 +34,18 @@ def _iter_pois():
         except json.JSONDecodeError:
             continue
         for poi in data.get("pois") or []:
-            yield {k: poi.get(k) for k in KEEP}
+            rec = {k: poi.get(k) for k in KEEP}
+            # 提取高德 biz_ext 中的定量商业属性（人均消费 cost、评分 rating）用于克里金插值
+            biz_ext = poi.get("biz_ext")
+            if isinstance(biz_ext, dict):
+                cost_raw = biz_ext.get("cost")
+                rating_raw = biz_ext.get("rating")
+                rec["cost"] = cost_raw if not isinstance(cost_raw, list) else None
+                rec["rating"] = rating_raw if not isinstance(rating_raw, list) else None
+            else:
+                rec["cost"] = None
+                rec["rating"] = None
+            yield rec
 
 
 def main() -> int:
@@ -48,6 +59,8 @@ def main() -> int:
     split = df["location"].str.split(",", expand=True)
     df["lon"] = pd.to_numeric(split[0], errors="coerce")
     df["lat"] = pd.to_numeric(split[1], errors="coerce")
+    df["cost"] = pd.to_numeric(df["cost"], errors="coerce")
+    df["rating"] = pd.to_numeric(df["rating"], errors="coerce")
     df = df.drop_duplicates(subset="id", keep="first")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)

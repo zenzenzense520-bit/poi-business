@@ -8,24 +8,47 @@ Step 2.7: Ripley's K 多尺度集聚
 Step 3: 全局/局部 Moran's I
 Step 4: DBSCAN 商圈聚类
 Step 5: 等级体系专题图
+Step 6: 地统计学克里金空间插值 (Kriging)
 
 用法:
-  uv run python -m poi_business.analysis            # 运行全部步骤
-  uv run python -m poi_business.analysis --step 2   # 只运行 KDE
-  uv run python -m poi_business.analysis --step 3   # 只运行 Moran
-  uv run python -m poi_business.analysis --step 4   # 只运行 DBSCAN
-  uv run python -m poi_business.analysis --step 5   # 只运行地图可视化
+  uv run python -m poi_business.analysis                        # 运行全部步骤
+  uv run python -m poi_business.analysis --step 2               # 只运行 KDE
+  uv run python -m poi_business.analysis --step 3               # 只运行 Moran
+  uv run python -m poi_business.analysis --step 4               # 只运行 DBSCAN
+  uv run python -m poi_business.analysis --step 5               # 只运行地图可视化
+  uv run python -m poi_business.analysis --step 6               # 只运行克里金插值
+  uv run python -m poi_business.analysis --step 6 --kriging-col cost
 """
 
 from __future__ import annotations
 
 import argparse
+import logging
 import sys
 from pathlib import Path
 
-from .analysis_modules import step2_5_ann, step2_7_ripley, step2_kde, step3_moran, step4_dbscan, step5_map
+from .analysis_modules import (
+    step2_5_ann,
+    step2_7_ripley,
+    step2_kde,
+    step3_moran,
+    step4_dbscan,
+    step5_map,
+    step6_kriging,
+)
 from .analysis_modules.utils import OUT_DIR, load_data, make_grid
-from .logging_config import get_logger, setup_logging
+
+try:
+    from .logging_config import get_logger, setup_logging
+except ImportError:
+    def setup_logging() -> None:
+        logging.basicConfig(
+            level=logging.INFO,
+            format="%(asctime)s [%(levelname)s] %(message)s",
+        )
+
+    def get_logger(name: str) -> logging.Logger:
+        return logging.getLogger(name)
 
 logger = get_logger(__name__)
 
@@ -40,8 +63,20 @@ def main() -> int:
     parser.add_argument(
         "--step",
         type=int,
-        choices=[2, 25, 27, 3, 4, 5],
-        help="步骤 (2=KDE, 25=ANN, 27=RipleyK, 3=Moran, 4=DBSCAN, 5=地图)，默认全部",
+        choices=[2, 25, 27, 3, 4, 5, 6],
+        help="步骤 (2=KDE, 25=ANN, 27=RipleyK, 3=Moran, 4=DBSCAN, 5=地图, 6=Kriging克里金插值)，默认全部",
+    )
+    parser.add_argument(
+        "--kriging-col",
+        type=str,
+        default=None,
+        help="克里金插值目标连续变量列 (如 cost, rating, log_density, shannon_diversity)，默认自动选择",
+    )
+    parser.add_argument(
+        "--kriging-res",
+        type=int,
+        default=80,
+        help="克里金插值输出网格分辨率 (默认 80x80)",
     )
     args = parser.parse_args()
 
@@ -61,16 +96,27 @@ def main() -> int:
         logger.error("数据加载失败: %s", e)
         return 1
 
-    steps = [args.step] if args.step else [2, 25, 27, 3, 4, 5]
+    steps = [args.step] if args.step else [2, 25, 27, 3, 4, 5, 6]
     logger.info("执行步骤: %s", steps)
 
     step_funcs = {
-        2: step2_kde, 25: step2_5_ann, 27: step2_7_ripley,
-        3: step3_moran, 4: step4_dbscan, 5: step5_map,
+        2: step2_kde,
+        25: step2_5_ann,
+        27: step2_7_ripley,
+        3: step3_moran,
+        4: step4_dbscan,
+        5: step5_map,
+        6: lambda d: step6_kriging(
+            d, target_col=args.kriging_col, grid_res=args.kriging_res
+        ),
     }
     for step in steps:
         try:
-            step_funcs[step](df)
+            func = step_funcs[step]
+            if func is None:
+                logger.warning("步骤 %d 模块未安装或未提供，已跳过", step)
+                continue
+            func(df)
         except Exception as e:
             logger.error("步骤 %d 执行失败: %s", step, e)
             return 1
