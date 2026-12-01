@@ -32,7 +32,7 @@ def load_data() -> pd.DataFrame:
     - type 为整数 (5) → 格式化为 '05'
     """
     df = pd.read_csv(DATA)
-    if df["typecode"].dtype == object:
+    if pd.api.types.is_string_dtype(df["typecode"]):
         df["cat"] = df["typecode"].str[:2]
     else:
         df["cat"] = df["type"].apply(lambda x: f"{int(x):02d}")

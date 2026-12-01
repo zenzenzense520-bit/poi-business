@@ -9,11 +9,23 @@ wheels/
 # Virtual environments
 .venv
 
-# Secrets: 高德 API Key
+# Local caches & stray workspace folders
+.pytest_cache/
+.freebuff/
+/poi/
+/poi_business/
+
+# Secrets: 高德 API Key（仅保留示例模板 .env.example）
 .env
+.env.*
+!.env.example
 
 # 抓取数据与日志（体积大且可再生成）
 data/
 logs/
 *.csv.gz
+
+# 保留测试样本 fixture
+!tests/fixtures/
+!tests/fixtures/**
 
