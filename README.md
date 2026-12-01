@@ -95,9 +95,12 @@ uv run python -m poi_business.geostats.pipeline
 
 # 4. 生成 10 组出版级图表（PNG + 矢量 PDF） -> outputs/geostats/figures/
 uv run python -m poi_business.geostats.plotting
+
+# 5. 生成标准三线表 + 10 组插图的课程小论文 Word -> docs/北京商业POI空间结构_地统计学课程小论文.docx
+uv run python -m poi_business.geostats.build_paper
 ```
 
-关键方法与汇总指标见 [outputs/geostats/cross_validation.md](outputs/geostats/cross_validation.md) 与 [outputs/geostats/analysis_summary.json](outputs/geostats/analysis_summary.json)。
+关键方法与汇总指标见 [outputs/geostats/cross_validation.md](outputs/geostats/cross_validation.md)、[outputs/geostats/analysis_summary.json](outputs/geostats/analysis_summary.json) 与 [课程小论文 Word](docs/北京商业POI空间结构_地统计学课程小论文.docx)。
 
 仪表板支持按 POI 类型、商圈等级和商圈最少 POI 数筛选，提供空间分布地图、类型统计、
 商业类型对比、热度排名、商圈排名表和 CSV 下载。筛选条件变化后，指标、图表和排名会实时重算。
@@ -221,8 +224,9 @@ uv run python -m poi_business.geostats.plotting
 │   │   ├── ripley.py       # Step 2.7: Ripley's K 检验
 │   │   ├── moran.py        # Step 3: 空间自相关
 │   │   ├── dbscan.py       # Step 4: 商圈聚类
-│   │   └── map.py          # Step 5: 地图可视化
-│   └── geostats/           # 地统计学扩展包（SK/OK/UK/KED/IK + 变异函数 + MAUP + 出图）
+│   │   ├── map.py          # Step 5: 地图可视化
+│   │   └── kriging.py      # Step 6: PyKrige 交互专题图入口
+│   └── geostats/           # 地统计学扩展包（SK/OK/UK/KED/IK + 变异函数 + MAUP + 出图 + 论文）
 │       ├── regionalized.py # EPSG:32650 多尺度区域化变量与地铁可达性协变量
 │       ├── fetch_metro.py  # 四叉树自适应抓取地铁站点
 │       ├── variography.py  # 分块实验半变异函数与各向异性拟合
@@ -230,8 +234,12 @@ uv run python -m poi_business.geostats.plotting
 │       ├── methods.py      # IDW / RBF / SK / OK / UK / KED / IK 统一接口
 │       ├── validation.py   # LOOCV / 5-Fold / 5km Spatial Block CV
 │       ├── diagnostics.py  # 多尺度变程/块金比/MAUP 初诊
-│       ├── pipeline.py     # Step 2 地统计端到端建模流水线
-│       └── plotting.py     # 10 组 PNG + PDF 高清图表生成
+│       ├── pipeline.py     # 地统计端到端建模流水线
+│       ├── plotting.py     # 10 组 PNG + PDF 高清图表生成
+│       └── build_paper.py  # 自动化课程小论文 Word 生成器
+├── docs/
+│   ├── abstract.md
+│   └── 北京商业POI空间结构_地统计学课程小论文.docx
 ├── outputs/
 │   └── geostats/           # 脱密后地统计汇总表、诊断 JSON 与 10 组图表
 ├── data/
