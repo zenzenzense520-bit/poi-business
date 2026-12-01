@@ -2,31 +2,37 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [master, main]
   pull_request:
-    branches: [main, master]
+    branches: [master, main]
+
+permissions:
+  contents: read
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.11", "3.12"]
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        run: uv python install ${{ matrix.python-version }}
-
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: '3.12'
+          enable-cache: true
       - name: Install dependencies
-        run: uv sync
-
-      - name: Run tests
+        run: uv sync --locked
+      - name: Syntax check
+        run: uv run python -m compileall -q src
+      - name: Run pytest suite
         run: uv run pytest tests/ -v --tb=short
-
-      - name: Run lint check
-        run: uv run python -m py_compile src/poi_business/*.py src/poi_business/analysis_modules/*.py src/poi_business/geostats/*.py
+      - name: Smoke test package imports and grid generator
+        run: |
+          uv run python -c "
+          import poi_business
+          from poi_business.roi import ROIS, COMMERCE_TYPES, make_grids
+          from poi_business import analysis, crawl, merge, geostats
+          grids = make_grids(ROIS['city'], step=0.1)
+          assert len(grids) > 0 and all(';' in g.polygon for g in grids)
+          assert len(COMMERCE_TYPES) >= 5
+          print(f'POI modules OK, generated {len(grids)} grids.')
+          "
+          uv run python -m poi_business.analysis --help >/dev/null
