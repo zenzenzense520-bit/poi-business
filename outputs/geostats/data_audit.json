@@ -1,0 +1,147 @@
+{
+  "n_poi_total": 103416,
+  "n_poi_7cat": 103416,
+  "n_metro_stations": 397,
+  "crs": "EPSG:32650 (UTM 50N), centered at Tiananmen (116.3974, 39.9093), unit=km",
+  "extent_km": {
+    "x_min": -34.03,
+    "x_max": 25.95,
+    "y_min": -17.79,
+    "y_max": 32.52
+  },
+  "min_cost_samples": 3,
+  "scales": {
+    "500m": {
+      "step_km": 0.5,
+      "total_cells": 12342,
+      "occupied_cells": 7977,
+      "empty_cells": 4365,
+      "food_cost_any_cells": 3467,
+      "food_cost_stable_cells": 1688,
+      "poi_density_all_cells": {
+        "n": 12342,
+        "min": 0.0,
+        "p25": 0.0,
+        "median": 8.0,
+        "mean": 33.51677199805542,
+        "p75": 36.0,
+        "p90": 96.0,
+        "max": 1344.0,
+        "skewness": 5.450509841809465,
+        "log1p_skewness": 0.19343854039915467
+      },
+      "poi_density_occupied_cells": {
+        "n": 7977,
+        "min": 4.0,
+        "p25": 8.0,
+        "median": 24.0,
+        "mean": 51.85708913125235,
+        "p75": 64.0,
+        "p90": 128.0,
+        "max": 1344.0,
+        "skewness": 4.723808379588614,
+        "log1p_skewness": 0.271478682186189
+      },
+      "food_cost_stable": {
+        "n": 1688,
+        "min": 9.0,
+        "p25": 26.0,
+        "median": 33.5,
+        "mean": 42.32849526066351,
+        "p75": 53.0,
+        "p90": 73.0,
+        "max": 391.0,
+        "skewness": 3.552600664789788,
+        "log1p_skewness": 0.6056903516429317
+      }
+    },
+    "1000m": {
+      "step_km": 1.0,
+      "total_cells": 3111,
+      "occupied_cells": 2664,
+      "empty_cells": 447,
+      "food_cost_any_cells": 1694,
+      "food_cost_stable_cells": 1205,
+      "poi_density_all_cells": {
+        "n": 3111,
+        "min": 0.0,
+        "p25": 3.0,
+        "median": 13.0,
+        "mean": 33.2420443587271,
+        "p75": 47.0,
+        "p90": 90.0,
+        "max": 450.0,
+        "skewness": 2.8922385468902867,
+        "log1p_skewness": -0.18212153481072596
+      },
+      "poi_density_occupied_cells": {
+        "n": 2664,
+        "min": 1.0,
+        "p25": 6.0,
+        "median": 20.0,
+        "mean": 38.81981981981982,
+        "p75": 54.0,
+        "p90": 97.0,
+        "max": 450.0,
+        "skewness": 2.7492254581294593,
+        "log1p_skewness": -0.09958677793225967
+      },
+      "food_cost_stable": {
+        "n": 1205,
+        "min": 12.0,
+        "p25": 28.0,
+        "median": 34.0,
+        "mean": 42.270539419087136,
+        "p75": 50.0,
+        "p90": 69.30000000000007,
+        "max": 299.0,
+        "skewness": 3.4207453283612796,
+        "log1p_skewness": 0.7511608362799141
+      }
+    },
+    "2000m": {
+      "step_km": 2.0,
+      "total_cells": 806,
+      "occupied_cells": 747,
+      "empty_cells": 59,
+      "food_cost_any_cells": 639,
+      "food_cost_stable_cells": 549,
+      "poi_density_all_cells": {
+        "n": 806,
+        "min": 0.0,
+        "p25": 5.5625,
+        "median": 21.25,
+        "mean": 32.07692307692308,
+        "p75": 49.1875,
+        "p90": 76.875,
+        "max": 219.0,
+        "skewness": 1.6499262682647478,
+        "log1p_skewness": -0.5792151692257672
+      },
+      "poi_density_occupied_cells": {
+        "n": 747,
+        "min": 0.25,
+        "p25": 7.75,
+        "median": 24.25,
+        "mean": 34.610441767068274,
+        "p75": 53.0,
+        "p90": 78.25,
+        "max": 219.0,
+        "skewness": 1.614437546134619,
+        "log1p_skewness": -0.5446407193632632
+      },
+      "food_cost_stable": {
+        "n": 549,
+        "min": 16.0,
+        "p25": 29.0,
+        "median": 35.0,
+        "mean": 40.16575591985428,
+        "p75": 46.5,
+        "p90": 62.599999999999994,
+        "max": 228.0,
+        "skewness": 3.262210453140584,
+        "log1p_skewness": 0.8128879372738337
+      }
+    }
+  }
+}
